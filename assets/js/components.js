@@ -66,6 +66,7 @@
      * We only need to explicitly initialize dropdowns as a safety measure.
      */
     function initBootstrapComponents(container) {
+        if (typeof bootstrap === 'undefined') return;
         // Initialize all dropdowns explicitly for dynamically loaded content
         var dropdownEls = container.querySelectorAll('[data-bs-toggle="dropdown"]');
         dropdownEls.forEach(function (el) {
@@ -90,9 +91,8 @@
                 resolveLinks(placeholder);
                 if (callback) callback(placeholder);
             })
-            .catch(function (error) {
-                console.warn('Component load error:', error.message);
-                console.info('Tip: Use a local server (e.g. VS Code Live Server) for component loading.');
+            .catch(function () {
+                // Component failed to load — use a local server (e.g. VS Code Live Server)
             });
     }
 
