@@ -1,0 +1,148 @@
+# =============================================
+# Chinmayaranyam - Security Hardening (.htaccess)
+# Post-incident hardening for static site
+# =============================================
+
+# --- Disable Directory Browsing ---
+Options -Indexes
+
+# --- Disable Server Signature ---
+ServerSignature Off
+
+# --- Block Access to Hidden Files (.git, .env, etc.) ---
+<FilesMatch "^\.">
+    Order Allow,Deny
+    Deny from all
+</FilesMatch>
+
+# --- Block Access to Sensitive Files ---
+<FilesMatch "(^\.htaccess|\.gitignore|\.git|composer\.(json|lock)|package\.(json|lock))$">
+    Order Allow,Deny
+    Deny from all
+</FilesMatch>
+
+# --- Block PHP Execution Entirely (static site — no PHP needed) ---
+<FilesMatch "\.ph(p[345s]?|tml)$">
+    Order Deny,Allow
+    Deny from all
+</FilesMatch>
+
+# --- Block Known Malware Filenames From the Attack ---
+<FilesMatch "^(8573|ww|file61|wp-Blogs|db)\.(php|php5|phtml)$">
+    Order Deny,Allow
+    Deny from all
+</FilesMatch>
+
+# --- Block Suspicious File Types ---
+<FilesMatch "\.(cgi|pl|py|sh|bash|exe|dll|com|bat|cmd)$">
+    Order Deny,Allow
+    Deny from all
+</FilesMatch>
+
+# --- Block readme.zip (malware payload from attack) ---
+<Files "readme.zip">
+    Order Deny,Allow
+    Deny from all
+</Files>
+
+# --- Protect .htaccess Itself ---
+<Files .htaccess>
+    Order Allow,Deny
+    Deny from all
+</Files>
+
+# --- Security Headers ---
+<IfModule mod_headers.c>
+    # Prevent MIME-type sniffing
+    Header always set X-Content-Type-Options "nosniff"
+
+    # Prevent clickjacking
+    Header always set X-Frame-Options "SAMEORIGIN"
+
+    # Enable XSS protection
+    Header always set X-XSS-Protection "1; mode=block"
+
+    # Referrer policy
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+
+    # Permissions policy (restrict browser features)
+    Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()"
+
+    # Content Security Policy
+    Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://www.youtube.com https://www.google.com https://maps.googleapis.com; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data: https:; frame-src https://www.youtube.com https://www.google.com https://maps.google.com; connect-src 'self'; base-uri 'self'; form-action 'self';"
+
+    # Strict Transport Security (HTTPS only)
+    Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains" env=HTTPS
+
+    # Prevent caching of HTML pages (serve fresh content)
+    <FilesMatch "\.(html|htm)$">
+        Header set Cache-Control "no-cache, no-store, must-revalidate"
+        Header set Pragma "no-cache"
+        Header set Expires "0"
+    </FilesMatch>
+
+    # Cache static assets aggressively (1 year)
+    <FilesMatch "\.(css|js|jpg|jpeg|png|gif|webp|svg|ico|woff|woff2|ttf|eot)$">
+        Header set Cache-Control "public, max-age=31536000, immutable"
+    </FilesMatch>
+</IfModule>
+
+# --- Force HTTPS ---
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteCond %{HTTPS} off
+    RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+</IfModule>
+
+# --- Block Common Attack Patterns in Query Strings ---
+<IfModule mod_rewrite.c>
+    # Block SQL injection attempts
+    RewriteCond %{QUERY_STRING} (union|select|insert|drop|delete|update|create|alter|exec|execute) [NC]
+    RewriteRule .* - [F,L]
+
+    # Block base64 encoded injections
+    RewriteCond %{QUERY_STRING} base64_encode.*\(.*\) [NC]
+    RewriteRule .* - [F,L]
+
+    # Block eval() attempts
+    RewriteCond %{QUERY_STRING} (\<|%3C).*script.*(\>|%3E) [NC,OR]
+    RewriteCond %{QUERY_STRING} eval\( [NC]
+    RewriteRule .* - [F,L]
+
+    # Block file inclusion attempts
+    RewriteCond %{QUERY_STRING} (\.\./) [NC,OR]
+    RewriteCond %{QUERY_STRING} (boot\.ini|etc/passwd|self/environ) [NC]
+    RewriteRule .* - [F,L]
+
+    # Block PHP wrappers
+    RewriteCond %{QUERY_STRING} (php://|zip://|data://|expect://) [NC]
+    RewriteRule .* - [F,L]
+</IfModule>
+
+# --- Block Bad Bots & Scanners ---
+<IfModule mod_rewrite.c>
+    RewriteCond %{HTTP_USER_AGENT} (havij|sqlmap|nikto|nmap|openvas|w3af|acunetix|nessus) [NC]
+    RewriteRule .* - [F,L]
+</IfModule>
+
+# --- Custom Error Pages ---
+ErrorDocument 403 /index.html
+ErrorDocument 404 /index.html
+
+# --- Prevent Hotlinking of Images ---
+<IfModule mod_rewrite.c>
+    RewriteCond %{HTTP_REFERER} !^$
+    RewriteCond %{HTTP_REFERER} !^https?://(www\.)?chinmayaranyam\.org [NC]
+    RewriteCond %{HTTP_REFERER} !^https?://(www\.)?google\. [NC]
+    RewriteCond %{HTTP_REFERER} !^https?://(www\.)?bing\. [NC]
+    RewriteRule \.(jpg|jpeg|png|gif|webp|svg)$ - [F,NC,L]
+</IfModule>
+
+# --- Enable Gzip Compression ---
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/plain text/css text/xml
+    AddOutputFilterByType DEFLATE text/javascript application/javascript application/json
+    AddOutputFilterByType DEFLATE application/xml application/xhtml+xml
+    AddOutputFilterByType DEFLATE image/svg+xml
+    AddOutputFilterByType DEFLATE font/woff font/woff2
+</IfModule>

@@ -41,7 +41,7 @@
     height: 20px;
     border-radius: 50%;
     background: var(--color-saffron);
-    color: white;
+    color: var(--color-white);
     font-size: 0.7rem;
     display: flex;
     align-items: center;
@@ -239,7 +239,7 @@
 .chatbot-restart {
     background: none;
     border: none;
-    color: #999;
+    color: var(--color-gray-600);
     font-size: 0.78rem;
     cursor: pointer;
     transition: color 0.2s ease;
