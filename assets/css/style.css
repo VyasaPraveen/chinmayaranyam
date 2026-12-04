@@ -55,6 +55,13 @@ h4 { font-size: 1.35rem; }
     background: linear-gradient(90deg, var(--color-saffron), var(--color-gold));
     margin: 0.75rem auto 0;
     border-radius: 2px;
+    transform-origin: center;
+    transform: scaleX(0);
+    transition: transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.heading-decorated.animate-line::after {
+    transform: scaleX(1);
 }
 
 .heading-decorated .ornament {
@@ -69,7 +76,9 @@ h4 { font-size: 1.35rem; }
 .navbar-chinmaya {
     background-color: var(--color-maroon);
     padding: 0.75rem 0;
-    transition: var(--transition-base);
+    transition: padding 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+                box-shadow 0.4s ease,
+                background-color 0.4s ease;
     z-index: 1050;
 }
 
@@ -106,7 +115,7 @@ h4 { font-size: 1.35rem; }
     color: var(--color-gold) !important;
 }
 
-.navbar-chinmaya .nav-link.active:not(.dropdown-toggle)::after {
+.navbar-chinmaya .nav-link:not(.dropdown-toggle)::after {
     content: '';
     position: absolute;
     bottom: 0;
@@ -115,6 +124,14 @@ h4 { font-size: 1.35rem; }
     height: 2px;
     background-color: var(--color-gold);
     border-radius: 1px;
+    transform: scaleX(0);
+    transition: transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    transform-origin: center;
+}
+
+.navbar-chinmaya .nav-link:not(.dropdown-toggle):hover::after,
+.navbar-chinmaya .nav-link.active:not(.dropdown-toggle)::after {
+    transform: scaleX(1);
 }
 
 .navbar-chinmaya .dropdown-toggle::after {
@@ -167,7 +184,8 @@ h4 { font-size: 1.35rem; }
 .btn-contribute-nav:hover {
     background-color: var(--color-saffron-dark) !important;
     transform: translateY(-1px);
-    box-shadow: 0 4px 12px rgba(230, 126, 34, 0.4);
+    box-shadow: 0 4px 12px rgba(230, 126, 34, 0.4),
+                0 0 15px rgba(230, 126, 34, 0.2);
 }
 
 /* Offcanvas Mobile Menu */
@@ -180,7 +198,7 @@ h4 { font-size: 1.35rem; }
 }
 
 .offcanvas-chinmaya .btn-close {
-    filter: invert(1);
+    filter: brightness(0) invert(1);
 }
 
 /* --- Hero Section (Home) --- */
@@ -245,11 +263,12 @@ h4 { font-size: 1.35rem; }
 .hero-home h1 {
     font-family: var(--font-heading);
     font-size: 3.5rem;
-    color: #fff;
+    color: var(--color-white);
     text-shadow: 2px 2px 12px rgba(0, 0, 0, 0.8), 0 0 30px rgba(0, 0, 0, 0.4);
     letter-spacing: 0.08em;
     margin-bottom: 0.75rem;
     font-weight: 700;
+    animation: titleGlow 4s ease-in-out infinite;
 }
 
 .hero-home .tagline {
@@ -266,6 +285,7 @@ h4 { font-size: 1.35rem; }
     color: var(--color-gold);
     margin-bottom: 0.75rem;
     display: block;
+    animation: omShimmer 3s ease-in-out infinite, omFloat 6s ease-in-out infinite;
 }
 
 .hero-emblem {
@@ -359,6 +379,8 @@ h4 { font-size: 1.35rem; }
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
+    background-attachment: fixed;
+    overflow: hidden;
 }
 
 .hero-inner .hero-overlay {
@@ -373,6 +395,7 @@ h4 { font-size: 1.35rem; }
     font-size: 2.75rem;
     color: var(--color-cream);
     margin-bottom: 0.5rem;
+    animation: innerHeroReveal 1s cubic-bezier(0.23, 1, 0.32, 1) forwards;
 }
 
 .hero-inner .breadcrumb {
@@ -431,6 +454,7 @@ h4 { font-size: 1.35rem; }
     width: calc(50% - 2rem);
     height: 1px;
     background: linear-gradient(90deg, transparent, var(--color-gold), transparent);
+    animation: lineShimmer 4s ease-in-out infinite;
 }
 
 .divider-ornament::before { left: 0; }
@@ -443,6 +467,7 @@ h4 { font-size: 1.35rem; }
     z-index: 1;
     background-color: var(--color-white);
     padding: 0 1rem;
+    animation: omDividerPulse 4s ease-in-out infinite;
 }
 
 .section-cream .divider-ornament span {
@@ -454,20 +479,31 @@ h4 { font-size: 1.35rem; }
     border: 1px solid rgba(201, 162, 39, 0.2);
     border-radius: var(--radius-md);
     overflow: hidden;
-    transition: var(--transition-base);
+    transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+                box-shadow 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+                border-color 0.5s ease;
     height: 100%;
     background: var(--color-white);
 }
 
 .card-spiritual:hover {
     transform: translateY(-8px);
-    box-shadow: var(--shadow-lg);
+    box-shadow: var(--shadow-lg), 0 0 20px rgba(201, 162, 39, 0.15);
     border-color: var(--color-gold);
 }
 
 .card-spiritual .card-img-top {
     height: 220px;
     object-fit: cover;
+    transition: transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.card-spiritual:hover .card-img-top {
+    transform: scale(1.05);
+}
+
+.card-spiritual:hover .bi {
+    animation: iconPulse 0.6s ease-in-out;
 }
 
 .card-spiritual .card-body {
@@ -502,7 +538,8 @@ h4 { font-size: 1.35rem; }
     background-color: var(--color-saffron-dark);
     color: var(--color-white);
     transform: translateY(-2px);
-    box-shadow: 0 4px 15px rgba(230, 126, 34, 0.4);
+    box-shadow: 0 4px 15px rgba(230, 126, 34, 0.4),
+                0 0 20px rgba(230, 126, 34, 0.2);
 }
 
 .btn-gold {
@@ -535,6 +572,8 @@ h4 { font-size: 1.35rem; }
     background-color: var(--color-gold);
     color: var(--color-white);
     transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(201, 162, 39, 0.3),
+                0 0 15px rgba(201, 162, 39, 0.15);
 }
 
 .btn-outline-cream {
@@ -564,28 +603,36 @@ h4 { font-size: 1.35rem; }
     overflow: hidden;
     border-radius: var(--radius-md);
     aspect-ratio: 4/3;
+    cursor: pointer;
+}
+
+.gallery-grid .gallery-item:focus-visible {
+    outline: 3px solid var(--color-gold);
+    outline-offset: 2px;
 }
 
 .gallery-grid .gallery-item img {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transition: var(--transition-base);
+    transition: transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+                filter 0.5s ease;
 }
 
 .gallery-grid .gallery-item:hover img {
     transform: scale(1.08);
+    filter: brightness(0.85);
 }
 
 .gallery-grid .gallery-item .gallery-overlay {
     position: absolute;
     inset: 0;
-    background: rgba(123, 36, 28, 0.5);
+    background: linear-gradient(135deg, rgba(123, 36, 28, 0.6) 0%, rgba(201, 162, 39, 0.3) 100%);
     display: flex;
     align-items: center;
     justify-content: center;
     opacity: 0;
-    transition: var(--transition-base);
+    transition: opacity 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
 }
 
 .gallery-grid .gallery-item:hover .gallery-overlay {
@@ -595,6 +642,12 @@ h4 { font-size: 1.35rem; }
 .gallery-grid .gallery-item .gallery-overlay i {
     color: var(--color-cream);
     font-size: 1.75rem;
+    transform: scale(0.5);
+    transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.gallery-grid .gallery-item:hover .gallery-overlay i {
+    transform: scale(1);
 }
 
 /* --- Gallery Filters --- */
@@ -681,6 +734,7 @@ h4 { font-size: 1.35rem; }
     border: 3px solid var(--color-cream);
     box-shadow: 0 0 0 3px var(--color-gold);
     z-index: 1;
+    animation: timelineDotPulse 3s ease-in-out infinite;
 }
 
 .timeline-item:nth-child(odd)::before {
@@ -697,12 +751,15 @@ h4 { font-size: 1.35rem; }
     border-radius: var(--radius-md);
     padding: 1.5rem;
     box-shadow: var(--shadow-sm);
-    transition: var(--transition-base);
+    transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+                box-shadow 0.5s ease,
+                border-color 0.5s ease;
 }
 
 .timeline-content:hover {
     box-shadow: var(--shadow-md);
     border-color: var(--color-gold);
+    transform: translateY(-4px);
 }
 
 .timeline-year {
@@ -794,8 +851,8 @@ h4 { font-size: 1.35rem; }
 }
 
 .bank-detail-row .btn-copy.copied {
-    background-color: #27ae60;
-    border-color: #27ae60;
+    background-color: var(--color-success);
+    border-color: var(--color-success);
     color: var(--color-white);
 }
 
@@ -894,16 +951,22 @@ h4 { font-size: 1.35rem; }
     align-items: center;
     justify-content: center;
     font-size: 1.2rem;
-    z-index: 1040;
+    z-index: 1041;
     opacity: 0;
     visibility: hidden;
-    transition: var(--transition-base);
+    transition: opacity 0.4s ease, visibility 0.4s ease, transform 0.3s ease, box-shadow 0.3s ease;
     box-shadow: var(--shadow-md);
 }
 
 #back-to-top.visible {
     opacity: 1;
     visibility: visible;
+    animation: backToTopAppear 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+#back-to-top:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-lg), 0 0 15px rgba(230, 126, 34, 0.3);
 }
 
 /* --- Utility Classes --- */
@@ -924,13 +987,16 @@ h4 { font-size: 1.35rem; }
     border-radius: 0 var(--radius-md) var(--radius-md) 0;
     padding: 1.5rem;
     box-shadow: var(--shadow-sm);
-    transition: var(--transition-base);
+    transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+                box-shadow 0.5s ease,
+                border-left-color 0.5s ease;
     height: 100%;
 }
 
 .event-card:hover {
-    box-shadow: var(--shadow-md);
+    box-shadow: var(--shadow-md), 0 0 15px rgba(201, 162, 39, 0.1);
     transform: translateY(-4px);
+    border-left-color: var(--color-gold);
 }
 
 .event-card .event-date {
@@ -956,6 +1022,12 @@ h4 { font-size: 1.35rem; }
     font-size: 1.1rem;
     color: var(--color-maroon);
     position: relative;
+    transition: box-shadow 0.5s ease, border-left-color 0.5s ease;
+}
+
+.quote-spiritual:hover {
+    box-shadow: var(--shadow-md);
+    border-left-color: var(--color-saffron);
 }
 
 .quote-spiritual::before {
@@ -967,6 +1039,12 @@ h4 { font-size: 1.35rem; }
     left: 0.75rem;
     line-height: 1;
     font-family: Georgia, serif;
+    transition: transform 0.6s ease, color 0.6s ease;
+}
+
+.quote-spiritual:hover::before {
+    transform: scale(1.15);
+    color: var(--color-saffron);
 }
 
 /* =============================================
@@ -1028,11 +1106,6 @@ h4 { font-size: 1.35rem; }
 
 /* === HERO VIDEO === */
 
-/* === OM SYMBOL GOLDEN SHIMMER === */
-.hero-home .om-symbol {
-    animation: omShimmer 3s ease-in-out infinite, omFloat 6s ease-in-out infinite;
-}
-
 @keyframes omShimmer {
     0%, 100% {
         text-shadow: 0 0 10px rgba(201, 162, 39, 0.4),
@@ -1052,11 +1125,6 @@ h4 { font-size: 1.35rem; }
     50% { transform: translateY(-8px); }
 }
 
-/* === HERO TITLE TEXT GLOW === */
-.hero-home h1 {
-    animation: titleGlow 4s ease-in-out infinite;
-}
-
 @keyframes titleGlow {
     0%, 100% {
         text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.3);
@@ -1065,16 +1133,6 @@ h4 { font-size: 1.35rem; }
         text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.3),
                      0 0 20px rgba(250, 243, 224, 0.15);
     }
-}
-
-/* === INNER HERO PARALLAX === */
-.hero-inner {
-    background-attachment: fixed;
-    overflow: hidden;
-}
-
-.hero-inner h1 {
-    animation: innerHeroReveal 1s cubic-bezier(0.23, 1, 0.32, 1) forwards;
 }
 
 @keyframes innerHeroReveal {
@@ -1116,57 +1174,10 @@ h4 { font-size: 1.35rem; }
     100% { opacity: 0; transform: translateY(-100vh) translateX(20px); }
 }
 
-/* === CARD GOLDEN GLOW HOVER === */
-.card-spiritual {
-    transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94),
-                box-shadow 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94),
-                border-color 0.5s ease;
-}
-
-.card-spiritual:hover {
-    box-shadow: var(--shadow-lg), 0 0 20px rgba(201, 162, 39, 0.15);
-}
-
-.card-spiritual .card-img-top {
-    transition: transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-}
-
-.card-spiritual:hover .card-img-top {
-    transform: scale(1.05);
-}
-
-.card-spiritual:hover .bi {
-    animation: iconPulse 0.6s ease-in-out;
-}
-
 @keyframes iconPulse {
     0% { transform: scale(1); }
     50% { transform: scale(1.2); }
     100% { transform: scale(1); }
-}
-
-/* === GALLERY ENHANCED EFFECTS === */
-.gallery-grid .gallery-item img {
-    transition: transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94),
-                filter 0.5s ease;
-}
-
-.gallery-grid .gallery-item:hover img {
-    filter: brightness(0.85);
-}
-
-.gallery-grid .gallery-item .gallery-overlay {
-    transition: opacity 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-    background: linear-gradient(135deg, rgba(123, 36, 28, 0.6) 0%, rgba(201, 162, 39, 0.3) 100%);
-}
-
-.gallery-grid .gallery-item .gallery-overlay i {
-    transform: scale(0.5);
-    transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
-}
-
-.gallery-grid .gallery-item:hover .gallery-overlay i {
-    transform: scale(1);
 }
 
 /* === GALLERY LIGHTBOX === */
@@ -1250,41 +1261,6 @@ h4 { font-size: 1.35rem; }
     max-width: 80%;
 }
 
-/* === HEADING DECORATED LINE GROW === */
-.heading-decorated::after {
-    transform-origin: center;
-    transform: scaleX(0);
-    transition: transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-}
-
-.heading-decorated.animate-line::after {
-    transform: scaleX(1);
-}
-
-/* === QUOTE HOVER EFFECTS === */
-.quote-spiritual {
-    transition: box-shadow 0.5s ease, border-left-color 0.5s ease;
-}
-
-.quote-spiritual:hover {
-    box-shadow: var(--shadow-md);
-    border-left-color: var(--color-saffron);
-}
-
-.quote-spiritual::before {
-    transition: transform 0.6s ease, color 0.6s ease;
-}
-
-.quote-spiritual:hover::before {
-    transform: scale(1.15);
-    color: var(--color-saffron);
-}
-
-/* === OM DIVIDER PULSE === */
-.divider-ornament span {
-    animation: omDividerPulse 4s ease-in-out infinite;
-}
-
 @keyframes omDividerPulse {
     0%, 100% {
         transform: scale(1);
@@ -1294,11 +1270,6 @@ h4 { font-size: 1.35rem; }
         transform: scale(1.1);
         text-shadow: 0 0 15px rgba(201, 162, 39, 0.4);
     }
-}
-
-.divider-ornament::before,
-.divider-ornament::after {
-    animation: lineShimmer 4s ease-in-out infinite;
 }
 
 @keyframes lineShimmer {
@@ -1329,31 +1300,10 @@ h4 { font-size: 1.35rem; }
     to { transform: scale(4); opacity: 0; }
 }
 
-/* === BUTTON GLOW HOVER === */
-.btn-saffron:hover {
-    box-shadow: 0 4px 15px rgba(230, 126, 34, 0.4),
-                0 0 20px rgba(230, 126, 34, 0.2);
-}
-
-.btn-outline-gold:hover {
-    box-shadow: 0 4px 15px rgba(201, 162, 39, 0.3),
-                0 0 15px rgba(201, 162, 39, 0.15);
-}
-
-.btn-contribute-nav:hover {
-    box-shadow: 0 4px 12px rgba(230, 126, 34, 0.4),
-                0 0 15px rgba(230, 126, 34, 0.2);
-}
-
 /* === COUNTER ANIMATION === */
 .counter-value {
     display: inline-block;
     font-variant-numeric: tabular-nums;
-}
-
-/* === TIMELINE DOT PULSE === */
-.timeline-item::before {
-    animation: timelineDotPulse 3s ease-in-out infinite;
 }
 
 @keyframes timelineDotPulse {
@@ -1361,74 +1311,9 @@ h4 { font-size: 1.35rem; }
     50% { box-shadow: 0 0 0 3px var(--color-gold), 0 0 12px rgba(201, 162, 39, 0.4); }
 }
 
-.timeline-content {
-    transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94),
-                box-shadow 0.5s ease,
-                border-color 0.5s ease;
-}
-
-.timeline-content:hover {
-    transform: translateY(-4px);
-}
-
-/* === EVENT CARD GLOW === */
-.event-card {
-    transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94),
-                box-shadow 0.5s ease,
-                border-left-color 0.5s ease;
-}
-
-.event-card:hover {
-    border-left-color: var(--color-gold);
-    box-shadow: var(--shadow-md), 0 0 15px rgba(201, 162, 39, 0.1);
-}
-
-/* === BACK TO TOP ENHANCED === */
-#back-to-top {
-    transition: opacity 0.4s ease, visibility 0.4s ease, transform 0.3s ease, box-shadow 0.3s ease;
-}
-
-#back-to-top:hover {
-    transform: translateY(-3px);
-    box-shadow: var(--shadow-lg), 0 0 15px rgba(230, 126, 34, 0.3);
-}
-
-#back-to-top.visible {
-    animation: backToTopAppear 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
-}
-
 @keyframes backToTopAppear {
     from { transform: scale(0) translateY(20px); opacity: 0; }
     to { transform: scale(1) translateY(0); opacity: 1; }
-}
-
-/* === NAVBAR SMOOTH TRANSITION === */
-.navbar-chinmaya {
-    transition: padding 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94),
-                box-shadow 0.4s ease,
-                background-color 0.4s ease;
-}
-
-.navbar-chinmaya .nav-link:not(.dropdown-toggle)::after {
-    content: '';
-    position: absolute;
-    bottom: 0;
-    left: 1rem;
-    right: 1rem;
-    height: 2px;
-    background-color: var(--color-gold);
-    border-radius: 1px;
-    transform: scaleX(0);
-    transition: transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-    transform-origin: center;
-}
-
-.navbar-chinmaya .nav-link:not(.dropdown-toggle):hover::after {
-    transform: scaleX(1);
-}
-
-.navbar-chinmaya .nav-link.active:not(.dropdown-toggle)::after {
-    transform: scaleX(1);
 }
 
 /* === FALLING FLOWER PETALS === */
@@ -1439,7 +1324,7 @@ h4 { font-size: 1.35rem; }
     width: 100%;
     height: 100%;
     pointer-events: none;
-    z-index: 1040;
+    z-index: 1030;
     overflow: hidden;
 }
 
@@ -1529,7 +1414,7 @@ h4 { font-size: 1.35rem; }
     .section-padding { padding: var(--section-py-sm) 0; }
     .hero-home h1 { font-size: 2.4rem; }
     .hero-home .tagline { font-size: 1rem; }
-    .hero-inner { min-height: 250px; }
+    .hero-inner { min-height: 250px; background-attachment: scroll; }
     .hero-inner .hero-overlay { min-height: 250px; padding: 5rem 0 2.5rem; }
     .hero-inner h1 { font-size: 2.25rem; }
     .gallery-grid { grid-template-columns: repeat(2, 1fr); }

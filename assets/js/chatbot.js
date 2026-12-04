@@ -66,6 +66,8 @@
     };
 
     var isOpen = false;
+    var messagesEl = null;
+    var widgetEl = null;
 
     // --- Create DOM ---
     function createChatbotDOM() {
@@ -99,6 +101,8 @@
             '</div>';
 
         document.body.appendChild(widget);
+        messagesEl = document.getElementById('chatbot-messages');
+        widgetEl = document.getElementById('chatbot-widget');
         bindEvents();
     }
 
@@ -114,8 +118,7 @@
 
         document.addEventListener('click', function (e) {
             if (!isOpen) return;
-            var widget = document.getElementById('chatbot-widget');
-            if (!widget.contains(e.target)) {
+            if (widgetEl && !widgetEl.contains(e.target)) {
                 closePanel();
             }
         });
@@ -199,7 +202,6 @@
     }
 
     function addBotMessage(text) {
-        var messagesEl = document.getElementById('chatbot-messages');
         var msgDiv = document.createElement('div');
         msgDiv.className = 'chatbot-msg-bot';
         msgDiv.textContent = text;
@@ -208,8 +210,6 @@
     }
 
     function addUserMessage(text) {
-        var messagesEl = document.getElementById('chatbot-messages');
-
         // Remove the current options (user has answered)
         var opts = messagesEl.querySelectorAll('.chatbot-options');
         var lastOpts = opts[opts.length - 1];
@@ -223,7 +223,6 @@
     }
 
     function addOptions(options) {
-        var messagesEl = document.getElementById('chatbot-messages');
         var optionsDiv = document.createElement('div');
         optionsDiv.className = 'chatbot-options';
 
@@ -242,13 +241,11 @@
     }
 
     function scrollToBottom() {
-        var messagesEl = document.getElementById('chatbot-messages');
-        messagesEl.scrollTop = messagesEl.scrollHeight;
+        if (messagesEl) messagesEl.scrollTop = messagesEl.scrollHeight;
     }
 
     function restartChat() {
-        var messagesEl = document.getElementById('chatbot-messages');
-        messagesEl.innerHTML = '';
+        if (messagesEl) messagesEl.innerHTML = '';
         showNode('welcome');
     }
 

@@ -1,0 +1,11 @@
+User-agent: *
+Allow: /
+
+# Block access to hidden/system directories
+Disallow: /.git/
+Disallow: /.claude/
+Disallow: /.qodo/
+Disallow: /assets/includes/
+
+# Sitemap
+Sitemap: https://chinmayaranyam.org/sitemap.xml
